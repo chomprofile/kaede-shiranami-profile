@@ -34,7 +34,8 @@ button{font-family:inherit;color:var(--txt);text-transform:lowercase;cursor:poin
 /* hero */
 #hero{text-align:center;padding-top:50px}
 .moon{width:168px;height:168px;margin:0 auto 18px;border-radius:50%;padding:5px;background:radial-gradient(circle at 35% 30%,#fff,#9cc6ee 45%,#244a80);box-shadow:0 0 60px rgba(168,216,255,.4),0 0 120px rgba(80,120,220,.2)}
-.ph{width:100%;height:100%;border-radius:inherit;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,.85)}
+.ph{width:100%;height:100%;border-radius:inherit;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,.85);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 h1{font-size:3.1rem;letter-spacing:.05em}
 .kj{color:var(--ice);letter-spacing:.35em;margin-bottom:10px}
 .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--dim);max-width:380px;margin:0 auto 10px}
@@ -55,39 +56,16 @@ h1{font-size:3.1rem;letter-spacing:.05em}
 .bub small{color:var(--dim);margin-right:6px}
 .pal{display:flex;justify-content:center;gap:12px;margin:22px 0 4px;flex-wrap:wrap}
 .pal button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:.56rem;color:#fff;text-shadow:0 1px 3px #000;box-shadow:0 0 18px rgba(80,140,230,.25)}
-.hint{text-align:center;color:var(--dim);font-size:.72rem}
 .vibe{margin-top:26px;font-size:.93rem}
-/* tabs */
-.cw{border:1px solid rgba(225,29,72,.5);background:rgba(139,30,43,.18);color:#ffb3c1;border-radius:999px;padding:6px 16px;font-size:.8rem;text-align:center;margin:0 auto 16px;width:fit-content;max-width:100%}
-.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
-.tabs button{padding:7px 16px;border-radius:999px;border:1px solid rgba(168,216,255,.22);background:transparent;font-size:.82rem;font-weight:600}
-.tabs button.on{background:rgba(168,216,255,.15);border-color:var(--ice)}
-.pn{display:none}.pn.on{display:block;animation:fi .5s}
-@keyframes fi{from{opacity:0}}
-.pn p{margin-bottom:14px;font-size:.92rem}
-.pn b{color:var(--ice);font-family:'Cormorant Garamond',serif;font-size:1.2rem}
-.tier{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(168,216,255,.1);font-size:.86rem}
-.tier i{font-style:normal;color:#ffb3c1;min-width:52px}
-.lg{border-left:1px solid var(--rose);padding-left:14px;margin-bottom:14px;font-size:.9rem}
-.lg small{color:var(--rose)}
 /* yume */
 .yb{position:relative;height:200px;margin-top:10px}
 .yb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .th{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 3s ease-in-out;filter:drop-shadow(0 0 4px rgba(225,29,72,.7))}
 .kn{fill:#ff8fba;stroke:#ffc1d9;stroke-width:1.2;filter:drop-shadow(0 0 6px rgba(255,143,186,.8));opacity:0;transition:opacity .8s 2.6s}
 .on .th{stroke-dashoffset:0}.on .kn{opacity:1}
-.av{position:absolute;top:50%;margin-top:-62px;width:124px;height:124px;border-radius:50%;padding:3px;border:1px solid rgba(168,216,255,.5);cursor:pointer}
+.av{position:absolute;top:50%;margin-top:-62px;width:124px;height:124px;border-radius:50%;padding:3px;border:1px solid rgba(168,216,255,.5);cursor:pointer;overflow:hidden}
 .av.l{left:2%}.av.r{right:2%;border-color:rgba(225,29,72,.55)}
 .say{min-height:56px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:#ffb3c1;margin-top:8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.two ul,.ost{list-style:none;font-size:.86rem}
-.two li,.ost li{margin-bottom:8px}
-.two li::before{content:"~ ";color:var(--rose)}
-.acc{margin-bottom:10px}
-.acc button{width:100%;text-align:left;background:none;border:0;padding:8px 2px;font-size:.92rem;font-weight:600;display:flex;justify-content:space-between;border-bottom:1px solid rgba(168,216,255,.15)}
-.acc button span{color:var(--rose);transition:.3s}
-.acc div{max-height:0;overflow:hidden;transition:max-height .4s;font-size:.86rem;color:var(--dim)}
-.acc.o div{max-height:140px;padding-top:8px}.acc.o span{transform:rotate(45deg)}
 footer{text-align:center;color:var(--dim);font-size:.74rem;padding:50px 20px 10px}
 #toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-70px);background:rgba(7,19,41,.92);border:1px solid var(--ice);padding:7px 18px;border-radius:999px;font-size:.8rem;z-index:99;transition:.3s}
 #toast.on{transform:translate(-50%,0)}
@@ -166,17 +144,16 @@ footer{text-align:center;color:var(--dim);font-size:.74rem;padding:50px 20px 10p
 const DATA={
   name:"Kaede shiranami", kanji:"白波 楓", full:"白波 楓 (shiranami kaede)",
   quote:"to yearn, to bite, to devour.",
-  /* ẢNH: tạo thư mục "images" cạnh index.html, thả ảnh vào và đặt tên đúng là xong
-     (png / jpg / jpeg / webp đều được, viết thường): avatar · byakuya · mood1 … mood6
-     ảnh nào chưa có thì tự dùng placeholder. Không cần sửa link trong code. */
-  avatar:"",      // avatar Kaede
-  byakuya:"",     // avatar Byakuya
-  moodboard:[     // moodboard (tối đa 6 ảnh)
-    {img:"",t:"tide"},{img:"",t:"moon"},{img:"",t:"scar"},{img:"",t:"cat"},{img:"",t:"storm"}
+  /* Tự nhận ảnh ở thư mục gốc (như avatar.png, mood1.png) hoặc images/ */
+  avatar:"",
+  byakuya:"",
+  moodboard:[
+    {img:"",t:"tide"},{img:"",t:"moon"},{img:"",t:"scar"},
+    {img:"",t:"cat"},{img:"",t:"storm"},{img:"",t:"night"}
   ],
-  music:"music.mp3", // thả file music.mp3 cạnh index.html; không có file thì tự dùng ambient pad
+  music:"music.mp3",
   tags:[],
-  small:[["ngày sinh","14 / 11"],["chiều cao","171 cm"],["giới tính","nữ"],],
+  small:[["ngày sinh","14 / 11"],["chiều cao","171 cm"],["giới tính","nữ"]],
   palette:["#040914","#0f3460","#a8d8ff","#e8f4ff","#8b1e2b"],
   vibe:"dịu dàng, thoải mái và hay đùa, nhưng bên trong cực kỳ rõ ràng. cô không bao giờ lên giọng với ai; chỉ cần cái vẻ điềm tĩnh cố hữu thôi cũng đủ khiến người khác dè chừng.",
   lore:[
@@ -186,55 +163,107 @@ const DATA={
   shikai:"điều khiển thủy lưu. quanh điểm mù của kaede luôn có phòng ngự tuyệt đối tự động: khi có va chạm, tấn công hoặc sát khí, nước tự dựng thành màng bao lấy chỗ đó, không cần cô ra lệnh.",
   bankai:"hiến tế một phần cơ thể để vẽ trận pháp bằng nước, phong ấn mục tiêu vĩnh viễn: không thể giải, không thể tái sinh. sức mạnh vật bị phong ấn càng lớn thì phần cơ thể bị đánh đổi càng nhiều.",
   q:{k:"“chà, hôm nay đổi gió qua đây làm gì, quên đường về phủ à?”",b:"“không có chuyện gì thì bớt nói nhảm.”"},
-  ship:[["name","白波 楓 | Shiranami Kaede x Kuchiki Byakuya (朽木 白哉)"],["shipname","Kaebya"],["anniversary","20/12"],["birthday","12/11 x 31/01"],["zodiac","scorpio x aquarius"],["icon","🌊🌸"],["relationship","đồng đội • không danh phận"],["height gap","171cm x 180cm"],["color","night tide x pale sakura"],["flower","hoa súng | water lily x sakura | hoa đào"]],
-  credit:"oc & profile by <tên bạn> · bleach © tite kubo · fanwork phi lợi nhuận"
+  ship:[["name","白波 楓 | Shiranami Kaede x Kuchiki Byakuya (朽木 白哉)"],["shipname","Kaebya"],["anniversary","20/12"],["birthday","12/11 x 31/01"],["zodiac","scorpio x aquarius"],["icon","🌊🌸"],["relationship","đồng đội • không danh phận"],["height gap","171cm x 180cm"],["color","night tide x pale sakura"],["flower","thủy cúc | water lily x bạch mai | winter plum"]],
+  credit:"oc & profile by want · bleach © tite kubo · fanwork phi lợi nhuận"
 };
 /* ============ RENDER ============ */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const G=["#1b4f8a,#0a192f","#6aa7d8,#0f3460","#8b1e2b,#0a192f","#3d7ab8,#040914","#5a2a6b,#0a192f"];
 const gr=i=>`linear-gradient(145deg,${G[i%5]})`;
-const img=(el,src,i)=>{el.style.background=src?`url("${src}") center/cover`:gr(i)};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+
+function setMedia(el,src,i,fallbackText){
+  if(!el)return;
+  el.innerHTML="";
+  if(!src){
+    el.style.background=gr(i);
+    el.textContent=fallbackText||"";
+    return;
+  }
+  el.style.background="transparent";
+  const im=document.createElement("img");
+  im.src=src;
+  im.alt=fallbackText||"";
+  im.decoding="async";
+  im.onerror=()=>{
+    im.remove();
+    el.style.background=gr(i);
+    el.textContent=fallbackText||"";
+  };
+  el.appendChild(im);
+}
+
 $("#nm").textContent=DATA.name;$("#kj").textContent=DATA.kanji;$("#qt").textContent=DATA.quote;
-img($("#av"),DATA.avatar,1);if(DATA.avatar)$("#av").textContent="";
-$("#tags").innerHTML=DATA.tags.map(t=>`<span class="pill">${t}</span>`).join("");
+setMedia($("#av"),DATA.avatar,1,"楓");
+$("#tags").innerHTML=DATA.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("");
+
 /* moodboard */
 const P=[["12%","22%","-8deg","5s"],["88%","20%","7deg","6.2s"],["10%","58%","5deg","4.4s"],["90%","60%","-6deg","7s"],["26%","90%","-4deg","5.6s"],["76%","90%","8deg","4.8s"]];
-$("#stage").innerHTML=`<div class="ctr"><div class="ph" id="mc" style="font-size:2.4rem">楓</div></div>`+DATA.moodboard.slice(0,6).map((m,i)=>`<div class="sh" style="--x:${P[i][0]};--y:${P[i][1]};--r:${P[i][2]}"><div class="fl" style="--d:${P[i][3]};--l:-${i}s"><div class="ph" style="background:${m.img?`url('${m.img}') center/cover`:gr(i+2)}">${m.img?"":m.t}</div></div></div>`).join("");
-img($("#mc"),DATA.avatar,1);if(DATA.avatar)$("#mc").textContent="";
-$$(".sh").forEach(s=>s.onclick=()=>{$$(".sh").forEach(o=>o!==s&&o.classList.remove("up"));s.classList.toggle("up")});
+function renderMood(list){
+  const items=list.slice(0,6);
+  $("#stage").innerHTML=
+    `<div class="ctr"><div class="ph" id="mc" style="font-size:2.4rem">楓</div></div>`+
+    items.map((m,i)=>`<div class="sh" style="--x:${P[i][0]};--y:${P[i][1]};--r:${P[i][2]}"><div class="fl" style="--d:${P[i][3]};--l:-${i}s"><div class="ph" data-mb="${i}"></div></div></div>`).join("");
+  setMedia($("#mc"),DATA.avatar,1,"楓");
+  items.forEach((m,i)=>setMedia($(`.ph[data-mb="${i}"]`),m.img,i+2,m.t||""));
+  $$(".sh").forEach(s=>s.onclick=()=>{$$(".sh").forEach(o=>o!==s&&o.classList.remove("up"));s.classList.toggle("up")});
+}
+renderMood(DATA.moodboard);
+
 /* info */
 $("#cloud").innerHTML=DATA.small.map(([k,v],i)=>`<span class="bub gl fl" style="--d:${5+i%4}s;--l:-${i}s"><small>${k}</small>${v}</span>`).join("");
 $("#pal").innerHTML=DATA.palette.map((c,i)=>`<button class="fl" style="background:${c};--d:${5+i}s;--l:-${i}s" data-c="${c}">${c}</button>`).join("");
 $("#vibe").textContent=DATA.vibe;
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1500)};
 $$("#pal button").forEach(b=>b.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(b.dataset.c):Promise.reject()).then(()=>toast("đã copy "+b.dataset.c)).catch(()=>toast(b.dataset.c))});
+
 /* lore */
 $("#s1").innerHTML=`<p>${DATA.lore[0]}</p>`;$("#s2").innerHTML=`<p>${DATA.lore[1]}</p>`;
 $("#sk").textContent=DATA.shikai;$("#bk").textContent=DATA.bankai;
+
 /* yume */
-img($("#avK"),DATA.avatar,1);img($("#avB"),DATA.byakuya,2);if(DATA.avatar)$("#avK").textContent="";if(DATA.byakuya)$("#avB").textContent="";
+setMedia($("#avK"),DATA.avatar,1,"楓");
+setMedia($("#avB"),DATA.byakuya,2,"白");
 $$(".av").forEach(a=>a.onclick=()=>$("#say").textContent=DATA.q[a.dataset.q]);
 const cn=rev=>{const P=[[50,2],[110,20],[170,34],[230,44],[262,54]].map(([x,y])=>[rev?300-x:x,y]);return `<div class="rv cn"><svg viewBox="0 0 300 56"><polyline class="cl" points="${P.map(q=>q.join(",")).join(" ")}"/>${P.map((q,i)=>`<circle class="cd" cx="${q[0]}" cy="${q[1]}" r="${i%4?2:3.2}"/>`).join("")}</svg></div>`};
 $("#ship").innerHTML=DATA.ship.map(([k,v],i)=>`<div class="rv"><div class="gl fl stz${i%2?" r":""}" style="--d:${7+i%3}s;--l:-${i}s"><div class="sl" style="margin:0"><span class="mk">⋆. 𐙚 ˚</span> ${k}: ${v}</div></div></div>`+(i<DATA.ship.length-1?cn(i%2):"")).join("");
 $("#ft").innerHTML=DATA.credit;
 $("#thx").onclick=e=>{const t=e.currentTarget;t.classList.add("lit");setTimeout(()=>t.classList.remove("lit"),1800)};
+
 /* reveal + nav */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.2});
 $$(".rv,.stage").forEach(e=>io.observe(e));
 const nl=$$("nav a"),no=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&nl.forEach(l=>l.classList.toggle("on",l.hash==="#"+e.target.id))),{rootMargin:"-45% 0px -50% 0px"});
 $$("section").forEach(s=>no.observe(s));
-/* ============ TỰ NHẬN ẢNH TRONG images/ ============ */
-const EX=["png","jpg","jpeg","webp"];
-const find=n=>new Promise(res=>{let i=0;const t=()=>{if(i>=EX.length)return res("");const im=new Image(),u=`images/${n}.${EX[i++]}`;im.onload=()=>res(u);im.onerror=t;im.src=u};t()});
+
+/* ============ TỰ NHẬN ẢNH Ở GỐC HOẶC images/ ============ */
+const DIRS=["","images/"];
+const EX=["png","jpg","jpeg","webp","PNG","JPG","JPEG","WEBP"];
+const find=n=>new Promise(res=>{
+  let di=0,ei=0;
+  const next=()=>{
+    if(ei>=EX.length){di++;ei=0}
+    if(di>=DIRS.length)return res("");
+    const im=new Image(),u=`${DIRS[di]}${n}.${EX[ei++]}`;
+    im.onload=()=>res(u);
+    im.onerror=next;
+    im.src=u;
+  };
+  next();
+});
 (async()=>{
- const r=await Promise.all(["avatar","byakuya",1,2,3,4,5,6].map(n=>find(typeof n==="number"?"mood"+n:n)));
- const [a,b]=r,m=r.slice(2).filter(Boolean);
- if(a){DATA.avatar=a;["#av","#mc","#avK"].forEach(q=>{img($(q),a,1);$(q).textContent=""})}
- if(b){DATA.byakuya=b;img($("#avB"),b,2);$("#avB").textContent=""}
- if(m.length){$$(".sh").forEach(e=>e.remove());
-  $("#stage").insertAdjacentHTML("beforeend",m.map((u,i)=>`<div class="sh" style="--x:${P[i][0]};--y:${P[i][1]};--r:${P[i][2]}"><div class="fl" style="--d:${P[i][3]};--l:-${i}s"><div class="ph" style="background:url('${u}') center/cover"></div></div></div>`).join(""));
-  $$(".sh").forEach(x=>x.onclick=()=>{$$(".sh").forEach(o=>o!==x&&o.classList.remove("up"));x.classList.toggle("up")})}
+  const keys=["avatar","byakuya","mood1","mood2","mood3","mood4","mood5","mood6"];
+  const r=await Promise.all(keys.map(find));
+  const [a,b,...m]=r;
+  if(a){DATA.avatar=a;["#av","#mc","#avK"].forEach(q=>setMedia($(q),a,1,"楓"))}
+  if(b){DATA.byakuya=b;setMedia($("#avB"),b,2,"白")}
+  const nextMood=DATA.moodboard.map((item,i)=>({img:m[i]||item.img||"",t:item.t||""}));
+  if(nextMood.some(x=>x.img)){
+    DATA.moodboard=nextMood;
+    renderMood(DATA.moodboard);
+  }
 })();
+
 /* ============ AUDIO ============ */
 let ac,on=false,mp3=null,started=false;
 function pad(){ac=new(window.AudioContext||window.webkitAudioContext)();const m=ac.createGain();m.gain.value=0;m.gain.linearRampToValueAtTime(.16,ac.currentTime+4);
@@ -251,6 +280,7 @@ const unl=["pointerdown","touchend","click","keydown"];
 function once(e){if(e.target.id==="mb")return;start();if(on)unl.forEach(k=>removeEventListener(k,once,true))}
 unl.forEach(k=>addEventListener(k,once,true));
 start();ui();
+
 /* ============ SKY ============ */
 const BG={hero:"#040914,#071329 60%,#0a1d3d",mood:"#050a22,#1a1248 55%,#0e2a5a",info:"#04121f,#06304a 55%,#0b4f66",lore:"#070a1a,#1c1042 55%,#2e1030",skill:"#040d1c,#0a2c5a 55%,#106088",yume:"#08091d,#2c1040 50%,#5a1736"};
 const bgs={};Object.keys(BG).forEach(k=>{const d=document.createElement("div");d.className="bg";d.style.background=`radial-gradient(ellipse 80% 22% at 30% 28%,rgba(120,90,210,.18),transparent 70%),radial-gradient(ellipse 70% 20% at 75% 58%,rgba(50,120,210,.14),transparent 70%), linear-gradient(180deg,${BG[k]})`;$("#sky").appendChild(d);bgs[k]=d});
